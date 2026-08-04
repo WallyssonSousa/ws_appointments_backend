@@ -39,7 +39,7 @@ export const DashboardService = {
       .where("a.establishment_id = :establishmentId", { establishmentId })
       .andWhere("a.start_at > :now", { now: new Date() })
       .andWhere("a.status IN (:...statuses)", { statuses: [AppointmentStatus.SCHEDULED, AppointmentStatus.CONFIRMED] })
-      .orderBy("a.start_at", "ASC")
+      .orderBy("a.startAt", "ASC")
       .take(5)
       .getMany();
 

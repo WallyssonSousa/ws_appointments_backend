@@ -45,7 +45,7 @@ export const FinancialRepository = {
       });
     }
 
-    qb.orderBy("fr.created_at", "DESC")
+    qb.orderBy("fr.createdAt", "DESC")
       .skip(getOffset(query.page, query.limit))
       .take(query.limit);
 

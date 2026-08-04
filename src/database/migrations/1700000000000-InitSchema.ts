@@ -196,7 +196,7 @@ export class InitSchema1700000000000 implements MigrationInterface {
       ADD CONSTRAINT "EXCL_appointments_no_overlap"
       EXCLUDE USING gist (
         "establishment_id" WITH =,
-        tsrange("start_at", "end_at") WITH &&
+        tstzrange("start_at", "end_at") WITH &&
       )
       WHERE ("status" <> 'cancelled')
     `);
